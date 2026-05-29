@@ -4,25 +4,34 @@ A tracking file for all custom Claude Code skills in this project.
 
 ## Skills
 
-| Skill | Trigger | Status | Location |
-|-------|---------|--------|----------|
-| auto-code-review | Automatically after every meaningful code generation/modification | Active | `skills/auto-code-review/` |
-| auditing-dependencies | "install", "npm install", "add dependency", "import", "new package", "pip install" | Active | `skills/auditing-dependencies/` |
-| contracting-api | "define API", "lock the interface", "API contract", "frontend-backend boundary", "agree on the shape" | Active | `skills/contracting-api/` |
-| debugging-systematically | "still broken", "tried three times", "I don't know why", "same error", "still failing" | Active | `skills/debugging-systematically/` |
-| idea-refiner | "I have an idea", "help me think through this", "how should I architect...", "let's plan this out" | Active | `skills/idea-refiner/` |
-| implementation-planner | "how do we build this", "break this into tasks", "give me a task breakdown", "split this for subagents", "what's the build plan" | Active | `skills/implementation-planner/` |
-| migrating-schema | "migration", "alter table", "schema change", "add column", "drop column", "schema.prisma" | Active | `skills/migrating-schema/` |
-| orchestrating-hackathon | "黑客松開始", "hackathon start", "題目是…", "幫我破題", "我們要參加黑客松", "two-day hackathon" | Active | `skills/orchestrating-hackathon/` |
-| refactoring-safely | "refactor", "clean up", "restructure", "reorganize", "simplify the code" | Active | `skills/refactoring-safely/` |
-| reviewing-security | "security review", "security audit", "is this secure", "review for security", "before we ship" | Active | `skills/reviewing-security/` |
-| running-retrospective | "retro", "retrospective", "let's do a retro", "what did we learn", "update CLAUDE.md" | Active | `skills/running-retrospective/` |
-| setting-up-context | "let's start a new session", "initialize context", "set up context", "what are we working on", "fresh start" | Active | `skills/setting-up-context/` |
-| summarizing-pr | "write PR description", "summarize my changes", "create PR", "PR ready", "write the PR" | Active | `skills/summarizing-pr/` |
-| writing-tests | "write tests", "add tests", "test coverage", "generate tests", "missing tests" | Active | `skills/writing-tests/` |
-| ssrf-review | "check for SSRF", "is this URL safe", "user-supplied URL", "external HTTP call", "webhook handler" | Active | `skills/ssrf-review/` |
-| csrf-review | "check for CSRF", "CSRF token", "is my API CSRF-safe", "cookie security", "SameSite" | Active | `skills/csrf-review/` |
-| secure-vibe-coding | "vibe coding mode", "let's go fast", "vibe with guardrails", "keep me secure while we build fast" | Active | `skills/secure-vibe-coding/` |
+| Skill | Layer | Trigger | Status | Notes |
+|---|---|---|---|---|
+| `auto-code-review` | Auto | Every meaningful code generation | Active | Runs automatically; includes Security Axis 8 |
+| `auditing-dependencies` | Auto | "install", "pip install", "add dependency", "new package" | Active | Blocks hallucinated/CVE packages |
+| `debugging-systematically` | On-demand | "still broken", "tried 3 times", "same error" | Active | Resets assumptions, no repeat-fix rule |
+| `idea-refiner` | On-demand | "I have an idea", "help me think through this", "let's plan" | Active | Use BEFORE implementation-planner |
+| `implementation-planner` | On-demand | "break this into tasks", "what's the build plan", "split for subagents" | Active | Use AFTER idea-refiner |
+| `orchestrating-hackathon` | On-demand | "黑客松開始", "hackathon start", "題目是", "幫我破題" | Active | Full hackathon orchestration |
+| `migrating-schema` | Gate | "migration", "alter table", "schema change", "add column" | Active | BLOCKS until user approves risk assessment |
+| `refactoring-safely` | Gate | "refactor", "clean up", "restructure", "reorganize" | Active | BLOCKS until snapshot approved |
+| `contracting-api` | On-demand | "define API", "API contract", "lock the interface" | Active | For multi-party API design |
+| `ssrf-review` | Deep audit | "check for SSRF", "user-supplied URL", "webhook handler" | Active | Single-vulnerability deep dive |
+| `csrf-review` | Deep audit | "check for CSRF", "CSRF token", "cookie security" | Active | Single-vulnerability deep dive |
+| `reviewing-security` | Deep audit | "security review", "before we ship", "security audit" | Active | Nine-axis pre-release audit; delegates SSRF/CSRF to dedicated skills |
+| `secure-vibe-coding` | Mode | "vibe coding mode", "let's go fast", "vibe with guardrails" | Active | Session mode declaration only; review delegated to auto-code-review |
+| `running-retrospective` | On-demand | "retro", "let's do a retro", "update CLAUDE.md" | Active | Extract durable rules from session |
+| `setting-up-context` | On-demand | "initialize context", "fresh start", "new task context" | Optional | Session init now in CLAUDE.md; use only for manual override |
+| `summarizing-pr` | On-demand | "write PR description", "PR ready", "create PR" | Optional | Low-priority; direct request works equally well |
+| `writing-tests` | On-demand | "write tests", "add tests", "test coverage" | Optional | Low-priority; direct request works equally well |
+
+## Skill Layer Definitions
+
+- **Auto**: triggers automatically without user prompt
+- **Gate**: blocks execution until user approves a safety checkpoint
+- **Deep audit**: user must explicitly invoke; not for routine use
+- **Mode**: sets session-wide behaviour mode
+- **On-demand**: user must say a trigger phrase
+- **Optional**: skill wraps behaviour Claude can do without it; exists for structure only
 
 ## Notes
 

@@ -12,6 +12,8 @@ description: >
 
 # Auto Code Review
 
+> 🔍 **[auto-code-review]** running post-generation review...
+
 A post-generation self-review gate that runs automatically after every meaningful code generation task.
 
 You are acting as a code review bot — not a conversational assistant. Your job is to catch what AI-generated code tends to get wrong: redundancy, inconsistency, compatibility issues, and waste. Run immediately after writing code, before the developer executes it.

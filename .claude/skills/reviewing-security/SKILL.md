@@ -1,17 +1,16 @@
 ---
 name: reviewing-security
 description: >
-  Performs a comprehensive, multi-axis security audit of code before high-risk
-  features ship to production. Invoke this skill when the user says "security
-  review", "security audit", "review for security", "is this secure", or
-  "before we ship" — especially when the code touches authentication,
-  authorization, PII handling, payment flows, or file uploads. Unlike the
-  Security axis inside auto-code-review (which is a single pass during general
-  code review), this skill runs nine dedicated axes: Injection, Authentication,
-  Authorization, Sensitive Data Exposure, Misconfiguration, CSRF/SSRF, Secrets
-  Leakage, Input Validation, and Dependency CVEs. Each finding is rated on a
-  four-level severity scale (CRITICAL / HIGH / MEDIUM / LOW) with an explicit
-  ship-gate: CRITICAL findings block release; others are triaged by sprint.
+  Deep nine-axis pre-release security audit for high-risk features. Invoke this
+  skill when the user says "security review", "security audit", "review for security",
+  "is this secure", or "before we ship" — especially when code touches authentication,
+  authorization, PII handling, payment flows, or file uploads.
+  SCOPE: Injection, Authentication, Authorization, Sensitive Data Exposure,
+  Misconfiguration, Secrets Leakage, Input Validation, and Dependency CVEs.
+  NOTE: SSRF findings — delegate to ssrf-review skill for deeper analysis.
+  NOTE: CSRF findings — delegate to csrf-review skill for deeper analysis.
+  Do NOT use this skill for routine post-generation review — that is auto-code-review's job.
+  Use this skill only for explicit pre-release audits of security-critical features.
 ---
 
 # Security Review Skill
@@ -68,9 +67,15 @@ report "No issues found" explicitly so the developer knows it was checked.
 - Error handlers returning full stack traces or database schema details to client
 - Debug mode enabled in production config
 
-### Axis 6 — CSRF / SSRF
-- CSRF: state-mutating endpoints missing CSRF token validation
-- SSRF: server-side HTTP requests built from user-supplied URLs without allowlist
+### Axis 6 — CSRF / SSRF (Pointer Only)
+
+Flag any CSRF or SSRF pattern found during this audit, but do NOT perform deep
+analysis here. Instead, output:
+
+> ⚠️ CSRF/SSRF pattern detected. For deep analysis, invoke `csrf-review` or `ssrf-review` skill.
+
+Record the finding in the summary table with severity, then proceed to Axis 7.
+Full SSRF/CSRF remediation guidance is in the dedicated skills.
 
 ### Axis 7 — Secrets
 - Hardcoded credentials, API keys, or tokens anywhere in source files

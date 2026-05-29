@@ -30,6 +30,15 @@ python anthropics-skills/scripts/aggregate_benchmark.py
 python anthropics-skills/scripts/package_skill.py <skill-name>
 ```
 
+## Session Initialization
+
+At the start of every new conversation (after `/clear` or in a new session):
+1. Read `CLAUDE.md` (this file) — confirm project context
+2. Read `@.claude/SKILLS.md` — confirm available skills and their triggers
+3. Output a one-line Session Brief: "Context loaded: [repo name] — [current task if known]"
+
+Do NOT ask the user "what are we working on" before reading the config files first.
+
 ## Architecture Rules
 
 - **Skill boundary**: each skill folder = one skill; `SKILL.md` is the only required file.
@@ -50,6 +59,20 @@ python anthropics-skills/scripts/package_skill.py <skill-name>
 - ALWAYS use environment variables or secret managers for secrets
 - ALWAYS validate redirect targets before following
 
+## Security Architecture (Three Layers)
+
+Security is enforced in three non-overlapping layers. Do not duplicate work across layers.
+
+| Layer | Mechanism | Trigger | Scope |
+|---|---|---|---|
+| **Always-on** | `rules/security.md` + hooks | Every action | Hard rules, blocking patterns |
+| **Auto review** | `auto-code-review` (Axis 8) | Every code generation | Quick security scan |
+| **Deep audit** | `reviewing-security` skill | Explicit "security review" request | Full nine-axis pre-release audit |
+| **Point audit** | `ssrf-review` / `csrf-review` | Explicit "check SSRF/CSRF" | Single-vulnerability deep dive |
+
+**Do not run `reviewing-security` after every code generation** — use `auto-code-review` for that.
+**Do not run SSRF/CSRF analysis inside `reviewing-security`** — delegate to the dedicated skills.
+
 ## Task Intensity Routing
 
 Score each task on 5 dimensions (0–2 pts each): Scope, Phases, Independence, Risk,
@@ -69,3 +92,4 @@ High-risk tasks require reviewer or QA checkpoint before completion.
 - Skill registry: @.claude/SKILLS.md
 - Task intensity routing detail: @docs/task-intensity-routing.md
 - Security checklist: @.claude/skills/reviewing-security/docs/SECURITY_CHECKLIST.md
+- Session init rules are in this file (CLAUDE.md) — `setting-up-context` skill is optional override only

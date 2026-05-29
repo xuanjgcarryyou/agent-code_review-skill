@@ -13,9 +13,16 @@ description: >
   database queries, HTTP clients, file uploads, or API responses — these are the
   five zones where speed kills security. The goal is not to slow down: it is to
   eliminate the security rework that happens after shipping insecure code fast.
+  When this skill is active, do NOT produce a separate security report after
+  code generation — that is auto-code-review's job. This skill sets the session
+  mode and enforces inline rules; auto-code-review provides the post-generation
+  structured report.
 ---
 
 # Secure Vibe Coding Skill
+
+> 🛡️ **[secure-vibe-coding] activated** — security guardrails are ON for this session.
+> Auto-code-review will handle post-generation security reports.
 
 Speed is the point of vibe coding. This skill doesn't fight that — it makes
 sure the fast code you're generating doesn't create a security incident that
@@ -32,8 +39,10 @@ When activated, two things change:
 
 1. **Before generating code** in any of the five sensitive zones, output a
    one-line security note confirming which rule applies.
-2. **After generating code**, run a five-second self-check (below) and flag
-   any violation inline before presenting the output.
+2. **After generating code**, the security self-check is handled automatically
+   by `auto-code-review`. This skill does NOT produce a duplicate review report.
+   If `auto-code-review` is not active, append a one-line inline note:
+   `⚠️ [secure-vibe-coding] Reminder: run auto-code-review on this output.`
 
 This adds roughly two lines to each response. It catches the thing before it
 lands in version control.
