@@ -1,0 +1,107 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(*)",
+      "Write(.claude/skills/**)",
+      "Write(docs/**)",
+      "Write(CLAUDE.md)",
+      "Write(CLAUDE.local.md)",
+      "Edit(*)",
+      "MultiEdit(*)",
+      "Grep(*)",
+      "Glob(*)",
+      "LS(*)",
+      "TodoRead(*)",
+      "TodoWrite(*)",
+      "Bash(git status)",
+      "Bash(git status --short)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git show *)",
+      "Bash(git branch *)",
+      "Bash(git stash list)",
+      "Bash(git remote -v)",
+      "Bash(python anthropics-skills/scripts/quick_validate.py)",
+      "Bash(python anthropics-skills/scripts/run_eval.py)",
+      "Bash(python anthropics-skills/scripts/aggregate_benchmark.py)",
+      "Bash(python anthropics-skills/scripts/generate_report.py)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf $HOME)",
+      "Bash(* /etc/*)",
+      "Bash(* /usr/local/*)",
+      "Bash(curl * | bash)",
+      "Bash(curl * | sh)",
+      "Bash(wget * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(cat .env*)",
+      "Bash(cat *.env)",
+      "Bash(printenv)",
+      "Bash(env)",
+      "Bash(export *=*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-secret-guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-dangerous-cmd.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-ssrf-pattern.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "WebFetch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/pre-tool-ssrf-pattern.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/post-tool-format.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/post-tool-syntax-check.sh"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/notification-logger.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

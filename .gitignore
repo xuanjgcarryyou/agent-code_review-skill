@@ -1,0 +1,11 @@
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/audit.log
+.env
+*.env
+tmp/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/

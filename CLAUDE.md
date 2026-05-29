@@ -1,0 +1,71 @@
+# CLAUDE.md — Agent Code Review Skill Repo
+
+## Project Overview
+
+This repository defines and maintains **custom Claude Code skills** — composable, trigger-driven behaviour packages that extend Claude Code's default capabilities. Each skill lives in `.claude/skills/<name>/` and is activated by natural-language triggers. The repo also contains evaluation tooling under `anthropics-skills/scripts/` for measuring skill quality.
+
+Claude's role here is to **author, review, refine, and evaluate skills** — not to run production code.
+
+## Tech Stack
+
+- **Skill definitions**: Markdown (`SKILL.md` with YAML frontmatter)
+- **Evaluation scripts**: Python 3 (no framework; stdlib + optional `anthropic` SDK)
+- **Linting**: none enforced yet (add `ruff` if Python linting is introduced)
+- **Testing**: `anthropics-skills/scripts/run_eval.py` and `quick_validate.py`
+- **Version control**: Git
+
+## Common Commands
+
+```bash
+# Validate all skills quickly
+python anthropics-skills/scripts/quick_validate.py
+
+# Run full evaluation loop
+python anthropics-skills/scripts/run_eval.py
+
+# Generate benchmark report
+python anthropics-skills/scripts/aggregate_benchmark.py
+
+# Package a skill for distribution
+python anthropics-skills/scripts/package_skill.py <skill-name>
+```
+
+## Architecture Rules
+
+- **Skill boundary**: each skill folder = one skill; `SKILL.md` is the only required file.
+- **Layering**: `.claude/skills/` is the source of truth; `anthropics-skills/` is evaluation tooling — never mix their concerns.
+- **Frontmatter contract**: every `SKILL.md` must have `name:` and `description:` keys in YAML frontmatter; downstream tooling depends on them.
+- **No cross-skill imports**: skills must be independently loadable; one skill must not `@include` another at runtime.
+- **Evaluation isolation**: eval scripts must not modify skill files; they read only.
+
+## Security — NEVER Violate
+
+- NEVER hardcode secrets, API keys, passwords, or tokens
+- NEVER disable CSRF, authentication, authorization, or equivalent protections
+- NEVER trust user-controlled URLs without server-side validation and network restrictions
+- NEVER use string interpolation for SQL
+- NEVER log passwords, tokens, cookie values, or raw Authorization headers
+- NEVER expose stack traces or sensitive internal errors to users
+- NEVER execute `curl … | bash` or `wget … | bash` patterns
+- ALWAYS use environment variables or secret managers for secrets
+- ALWAYS validate redirect targets before following
+
+## Task Intensity Routing
+
+Score each task on 5 dimensions (0–2 pts each): Scope, Phases, Independence, Risk,
+Context Dependency. Sum → 0–10.
+
+0–2: Inline | 3–4: Scout | 5–6: Mini Pipeline | 7–8: Standard Pipeline | 9–10: Parallel Pipeline
+
+Hard overrides (always escalate): >10 files to explore, 3+ independent work units,
+security/secrets/deletion/migration/deployment, needs dedicated reviewer or QA.
+
+Never pipeline: quick answers, single-file edits, context-heavy tasks, immediate output.
+High-risk tasks require reviewer or QA checkpoint before completion.
+
+## File References
+
+- Skill design principles: @SKILL_DESIGN_PROPOSAL.md
+- Skill registry: @.claude/SKILLS.md
+- Task intensity routing detail: @docs/task-intensity-routing.md
+- Security checklist: @.claude/skills/reviewing-security/docs/SECURITY_CHECKLIST.md

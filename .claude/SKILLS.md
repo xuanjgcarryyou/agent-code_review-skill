@@ -20,6 +20,9 @@ A tracking file for all custom Claude Code skills in this project.
 | setting-up-context | "let's start a new session", "initialize context", "set up context", "what are we working on", "fresh start" | Active | `skills/setting-up-context/` |
 | summarizing-pr | "write PR description", "summarize my changes", "create PR", "PR ready", "write the PR" | Active | `skills/summarizing-pr/` |
 | writing-tests | "write tests", "add tests", "test coverage", "generate tests", "missing tests" | Active | `skills/writing-tests/` |
+| ssrf-review | "check for SSRF", "is this URL safe", "user-supplied URL", "external HTTP call", "webhook handler" | Active | `skills/ssrf-review/` |
+| csrf-review | "check for CSRF", "CSRF token", "is my API CSRF-safe", "cookie security", "SameSite" | Active | `skills/csrf-review/` |
+| secure-vibe-coding | "vibe coding mode", "let's go fast", "vibe with guardrails", "keep me secure while we build fast" | Active | `skills/secure-vibe-coding/` |
 
 ## Notes
 
