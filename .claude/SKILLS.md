@@ -14,15 +14,12 @@ A tracking file for all custom Claude Code skills in this project.
 | `orchestrating-hackathon` | On-demand | "黑客松開始", "hackathon start", "題目是", "幫我破題" | Active | Full hackathon orchestration |
 | `migrating-schema` | Gate | "migration", "alter table", "schema change", "add column" | Active | BLOCKS until user approves risk assessment |
 | `refactoring-safely` | Gate | "refactor", "clean up", "restructure", "reorganize" | Active | BLOCKS until snapshot approved |
-| `contracting-api` | On-demand | "define API", "API contract", "lock the interface" | Active | For multi-party API design |
+| `contracting-api` | On-demand | "define API", "API contract", "lock the interface" | Optional | Multi-person or frontend-backend split only; skip for solo projects |
 | `ssrf-review` | Deep audit | "check for SSRF", "user-supplied URL", "webhook handler" | Active | Single-vulnerability deep dive |
 | `csrf-review` | Deep audit | "check for CSRF", "CSRF token", "cookie security" | Active | Single-vulnerability deep dive |
 | `reviewing-security` | Deep audit | "security review", "before we ship", "security audit" | Active | Nine-axis pre-release audit; delegates SSRF/CSRF to dedicated skills |
 | `secure-vibe-coding` | Mode | "vibe coding mode", "let's go fast", "vibe with guardrails" | Active | Session mode declaration only; review delegated to auto-code-review |
-| `running-retrospective` | On-demand | "retro", "let's do a retro", "update CLAUDE.md" | Active | Extract durable rules from session |
-| `setting-up-context` | On-demand | "initialize context", "fresh start", "new task context" | Optional | Session init now in CLAUDE.md; use only for manual override |
-| `summarizing-pr` | On-demand | "write PR description", "PR ready", "create PR" | Optional | Low-priority; direct request works equally well |
-| `writing-tests` | On-demand | "write tests", "add tests", "test coverage" | Optional | Low-priority; direct request works equally well |
+| `running-retrospective` | On-demand | "retro", "let's do a retro", "update CLAUDE.md" | Active | Extract durable rules; produces CLAUDE.md diff |
 
 ## Skill Layer Definitions
 

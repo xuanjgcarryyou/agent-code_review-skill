@@ -46,6 +46,8 @@ Do NOT ask the user "what are we working on" before reading the config files fir
 - **Frontmatter contract**: every `SKILL.md` must have `name:` and `description:` keys in YAML frontmatter; downstream tooling depends on them.
 - **No cross-skill imports**: skills must be independently loadable; one skill must not `@include` another at runtime.
 - **Evaluation isolation**: eval scripts must not modify skill files; they read only.
+- **Test Writing Standard**: When generating tests, always read at least one existing test file first to match the project's naming convention, assertion style, and folder structure. Cover Happy Path, Boundary Cases (null/empty/max/zero), and Error Paths. Never mock third-party dependencies you do not own. Each test description follows: "should [outcome] when [condition]".
+- **PR Description Standard**: When asked to write a PR description, always include six sections: What changed, Why, How to test, Risks & Edge Cases, Rollback steps, Pre-merge Checklist. Format as GitHub-compatible Markdown.
 
 ## Security — NEVER Violate
 
@@ -92,4 +94,4 @@ High-risk tasks require reviewer or QA checkpoint before completion.
 - Skill registry: @.claude/SKILLS.md
 - Task intensity routing detail: @docs/task-intensity-routing.md
 - Security checklist: @.claude/skills/reviewing-security/docs/SECURITY_CHECKLIST.md
-- Session init rules are in this file (CLAUDE.md) — `setting-up-context` skill is optional override only
+- Session init rules are in this file (CLAUDE.md) — no separate skill needed
