@@ -20,6 +20,8 @@ A tracking file for all custom Claude Code skills in this project.
 | `reviewing-security` | Deep audit | "security review", "before we ship", "security audit" | Active | Nine-axis pre-release audit; delegates SSRF/CSRF to dedicated skills |
 | `secure-vibe-coding` | Mode | "vibe coding mode", "let's go fast", "vibe with guardrails" | Active | Session mode declaration only; review delegated to auto-code-review |
 | `running-retrospective` | On-demand | "retro", "let's do a retro", "update CLAUDE.md" | Active | Extract durable rules; produces CLAUDE.md diff |
+| `writing-business-plan` | On-demand | "幫我寫創業計畫書", "幫我把這個想法寫成提案", "write a business plan", "turn this idea into a proposal" | Active | 7-section doc; Phase 0 validation required; do NOT use for SRS |
+| `writing-srs` | On-demand | "幫我寫 SRS", "幫我寫規格書", "write SRS", "document requirements", "help me write a spec" | Active | 12-section doc; 3-layer FR modules; passes engineer/QA/architect/agent review |
 
 ## Skill Layer Definitions
 
